@@ -33,7 +33,7 @@ const intIn = (value: unknown, min: number, max: number, fallback: number): numb
   Number.isInteger(value) && (value as number) >= min && (value as number) <= max ? (value as number) : fallback;
 
 function isTuning(t: Tuning): boolean {
-  return !!t && typeof t.id === 'string' && typeof t.name === 'string' && ['guitar', 'bass', 'ukulele'].includes(t.instrument)
+  return !!t && typeof t.id === 'string' && typeof t.name === 'string'
     && Array.isArray(t.strings) && t.strings.length >= 1 && t.strings.length <= 8
     && t.strings.every((m) => Number.isInteger(m) && m >= LOWEST_NOTE && m <= HIGHEST_NOTE);
 }
@@ -45,7 +45,7 @@ export function parseSettings(json: string | null): Settings {
     raw = JSON.parse(json ?? '{}') ?? {};
   } catch { /* fall back to defaults */ }
   const custom = Array.isArray(raw.custom)
-    ? raw.custom.filter(isTuning).map((t) => ({ ...t, group: 'My tunings', flats: false, custom: true }))
+    ? raw.custom.filter(isTuning).map(({ id, name, strings }) => ({ id, name, strings, group: 'My tunings', flats: false, custom: true }))
     : [];
   return {
     a4: intIn(raw.a4, A4_MIN, A4_MAX, DEFAULTS.a4),

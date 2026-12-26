@@ -173,7 +173,6 @@ nav svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-wi
 .tuning span { color: var(--muted); font-size: 15px; }
 .tuning[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--accent); }
 .field { display: grid; gap: 6px; margin: 8px 0; font-weight: 600; }
-.error { color: var(--bad); font-size: 15px; min-height: 22px; }
 .note { color: var(--muted); font-size: 15px; margin: 12px 0 4px; }
 .step { width: 54px; height: 50px; border-radius: 14px; background: var(--raised); font-size: 24px; font-weight: 700; flex: none; }
 .pitch { flex: 1; font-size: 22px; font-weight: 700; }
