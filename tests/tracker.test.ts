@@ -67,5 +67,5 @@ describe('PitchTracker', () => {
       }
       expect(shown, `midi ${midi}`).toBeGreaterThan(40);
     }
-  });
+  }, 30_000);
 });

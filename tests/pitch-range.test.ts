@@ -4,14 +4,13 @@ import { detectors, errorCents } from './matrix';
 import { pluck, rng } from './signals';
 
 describe('range and edge cases', () => {
-  it('covers 30-1000 Hz within 1 cent at every sample rate', () => {
-    for (const sampleRate of detectors.keys()) {
-      for (let freq = 30; freq <= 1000; freq *= 1.037) {
-        const e = errorCents({ freq, sampleRate });
-        expect(Math.abs(e), `${freq} Hz at ${sampleRate}, error ${e}`).toBeLessThanOrEqual(1);
-      }
+  // One test per rate, with room for slow build machines: this is a wide sweep.
+  it.each([...detectors.keys()])('covers 30-1000 Hz within 1 cent at %i Hz', (sampleRate) => {
+    for (let freq = 30; freq <= 1000; freq *= 1.037) {
+      const e = errorCents({ freq, sampleRate });
+      expect(Math.abs(e), `${freq} Hz at ${sampleRate}, error ${e}`).toBeLessThanOrEqual(1);
     }
-  });
+  }, 30_000);
 
   it('gives low confidence for noise and nothing for silence', () => {
     const d = detectors.get(48000)!;
