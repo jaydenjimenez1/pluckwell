@@ -21,6 +21,7 @@ export const LOWEST_NOTE = 23; // B0
 export const HIGHEST_NOTE = 83; // B5
 export const METERS = ['2/4', '3/4', '4/4', '5/4', '6/8', '7/8'];
 
+// The app's first name. Changing this would lose everyone's saved tunings.
 const KEY = 'pluckwell.settings';
 const DEFAULTS: Settings = {
   a4: 440, leftHanded: false, theme: 'dark', sensitivity: 'normal', mode: 'auto',
