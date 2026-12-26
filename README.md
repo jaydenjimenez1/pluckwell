@@ -1,4 +1,4 @@
-# TUNA
+# Tuner
 
 A free guitar tuner, metronome and chord library for iPhone. It installs from Safari and works offline. There are no ads, accounts or tracking, and sound never leaves the phone.
 
@@ -15,3 +15,7 @@ Pushing to `main` tests, builds and publishes through `.github/workflows/deploy.
 - `src/audio/engine.ts`: microphone, playback and iPhone interruption handling
 - `src/music/`: notes, tunings and chords
 - `src/ui/`: one file per screen
+
+## Icon credit
+
+Photo of Dimebag Darrell by April Ashford-Forsythe, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dimebag.jpg), licensed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Cropped and resized. The photographer does not endorse this app.
