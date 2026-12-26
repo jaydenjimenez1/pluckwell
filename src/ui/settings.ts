@@ -36,6 +36,6 @@ export function settingsView(): { el: HTMLElement } {
       h('div', { class: 'setting' }, h('h2', {}, 'Theme'), theme),
       h('div', { class: 'setting' }, h('h2', {}, 'Microphone sensitivity'),
         h('p', {}, 'Use High if quiet notes are missed, Low if the room is noisy.'), mic),
-      h('p', { class: 'note' }, 'Pluckwell is free. It has no ads, accounts or tracking. Your settings and custom tunings are stored only on this device.')),
+      h('p', { class: 'note' }, 'TUNA is free. It has no ads, accounts or tracking. Your settings and custom tunings are stored only on this device.')),
   };
 }
