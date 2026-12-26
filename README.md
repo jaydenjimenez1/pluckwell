@@ -1,4 +1,4 @@
-# Pluckwell
+# TUNA
 
 A free guitar tuner, metronome and chord library for iPhone. It installs from Safari and works offline. There are no ads, accounts or tracking, and sound never leaves the phone.
 
