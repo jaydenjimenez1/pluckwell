@@ -7,6 +7,16 @@ import { BUILT_IN } from '../src/music/tunings';
 import { parseSettings } from '../src/state';
 import { pegLayout } from '../src/music/pegs';
 
+it('drop and lowered tunings are the right intervals from standard', () => {
+  const strings = (id: string) => BUILT_IN.find((t) => t.id === id)!.strings;
+  const lowered = (by: number) => strings('standard').map((m) => m - by);
+  const drop = (by: number) => lowered(by).map((m, i) => (i === 0 ? m - 2 : m));
+  expect(strings('c-sharp-standard')).toEqual(lowered(3));
+  expect(strings('c-standard')).toEqual(lowered(4));
+  expect(strings('drop-c-sharp')).toEqual(drop(1));
+  expect(strings('drop-c')).toEqual(drop(2));
+});
+
 describe('string choice', () => {
   it('finds every string of every tuning, even 80 cents out', () => {
     for (const t of BUILT_IN) t.strings.forEach((midi, i) => {
@@ -60,7 +70,7 @@ describe('saved settings', () => {
     }
   });
   it('keeps custom tunings', () => {
-    const custom = [{ id: 'custom-1', name: 'Mine', instrument: 'guitar', strings: [40, 45] }];
+    const custom = [{ id: 'custom-1', name: 'Mine', strings: [40, 45] }];
     const s = parseSettings(JSON.stringify({ custom, tuningId: 'custom-1' }));
     expect(s.custom[0]).toMatchObject({ name: 'Mine', strings: [40, 45] });
     expect(s.tuningId).toBe('custom-1');
