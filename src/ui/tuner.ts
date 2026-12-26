@@ -12,16 +12,16 @@ const GATE = { low: 0.005, normal: DEFAULT_TRACKER.gate, high: 0.0005 };
 const FRAME_MS = 30;
 
 const MESSAGES: Partial<Record<MicState, { title: string; steps: string[]; button: string }>> = {
-  off: { title: 'Ready when you are', steps: ['TUNA listens through the microphone. Sound is analysed on this phone and never leaves it.'], button: 'Start tuning' },
+  off: { title: 'Ready when you are', steps: ['Tuner listens through the microphone. Sound is analysed on this phone and never leaves it.'], button: 'Start tuning' },
   starting: { title: 'Opening the microphone', steps: ['If iPhone asks, tap Allow.'], button: '' },
   interrupted: { title: 'Listening paused', steps: ['A call, another app or the lock screen took over the microphone.'], button: 'Resume tuning' },
   denied: {
     title: 'Microphone is blocked',
-    steps: ['Open the iPhone Settings app.', 'Go to Apps, then Safari, then Microphone. On older iOS, Safari is in the main list.', 'Choose Ask or Allow.', 'Close TUNA completely, open it again and tap Allow.'],
+    steps: ['Open the iPhone Settings app.', 'Go to Apps, then Safari, then Microphone. On older iOS, Safari is in the main list.', 'Choose Ask or Allow.', 'Close Tuner completely, open it again and tap Allow.'],
     button: 'Try again',
   },
   missing: { title: 'No microphone found', steps: ['Disconnect any audio accessory and try again.'], button: 'Try again' },
-  unsupported: { title: 'Microphone not available', steps: ['Open TUNA in Safari from its https:// address.'], button: 'Try again' },
+  unsupported: { title: 'Microphone not available', steps: ['Open Tuner in Safari from its https:// address.'], button: 'Try again' },
 };
 
 export function tunerView(engine: AudioEngine): { el: HTMLElement; enter(): void; leave(): void } {
