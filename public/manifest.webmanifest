@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "TUNA",
-  "short_name": "TUNA",
+  "name": "Tuner",
+  "short_name": "Tuner",
   "description": "Free, private tuner, metronome and chord library.",
   "start_url": "./",
   "scope": "./",
