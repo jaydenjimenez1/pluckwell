@@ -1,8 +1,8 @@
 import type { AudioEngine } from '../audio/engine';
 import { midiToFreq, noteLabel } from '../music/notes';
-import { BUILT_IN, type Instrument, type Tuning } from '../music/tunings';
+import { BUILT_IN, type Tuning } from '../music/tunings';
 import { currentTuning, HIGHEST_NOTE, LOWEST_NOTE, settings, update } from '../state';
-import { h, segmented, sheet } from './dom';
+import { h, sheet } from './dom';
 
 const label = (midi: number, flats: boolean): string => {
   const n = noteLabel(midi, flats);
@@ -20,24 +20,17 @@ export function openTunings(engine: AudioEngine): void {
   const all = [...settings.custom, ...BUILT_IN];
   const groups = [...new Set(all.map((t) => t.group))];
   const dialog = sheet('Tunings',
-    h('button', { type: 'button', class: 'secondary wide', onclick: () => { dialog.close(); editTuning(engine); } }, 'New custom tuning'),
+    h('button', { type: 'button', class: 'primary wide', onclick: () => { dialog.close(); editTuning(engine); } }, 'Make your own tuning'),
     ...groups.map((g) => h('section', {}, h('h3', {}, g), ...all.filter((t) => t.group === g).map(row))));
 }
 
 function editTuning(engine: AudioEngine, existing?: Tuning): void {
   const base = existing ?? currentTuning();
   let strings = [...base.strings];
-  let instrument: Instrument = base.instrument;
 
-  const name = h('input', { type: 'text', maxlength: 30, placeholder: 'e.g. Rainy Sunday', autocomplete: 'off', enterkeyhint: 'done' });
+  const name = h('input', { type: 'text', maxlength: 30, placeholder: 'Optional', autocomplete: 'off', enterkeyhint: 'done' });
   name.value = existing?.name ?? '';
-  const error = h('p', { class: 'error', role: 'alert' });
   const list = h('div', { class: 'editor' });
-  const shape = segmented<Instrument>('Instrument', [['guitar', 'Guitar'], ['bass', 'Bass'], ['ukulele', 'Ukulele']], instrument, (v) => {
-    instrument = v;
-    shape.set(v);
-  });
-
   const draw = (): void => {
     list.replaceChildren(...strings.map((midi, i) => {
       const step = (by: number) => () => {
@@ -59,13 +52,9 @@ function editTuning(engine: AudioEngine, existing?: Tuning): void {
   } }, 'Add string');
 
   const save = (): void => {
-    const title = name.value.trim();
-    if (!title) {
-      error.textContent = 'Give the tuning a name first.';
-      name.focus();
-      return;
-    }
-    const tuning: Tuning = { id: existing?.id ?? `custom-${Date.now()}`, name: title, group: 'My tunings', instrument, strings, flats: false, custom: true };
+    // With no name, the notes are the name: "C G C F A D".
+    const title = name.value.trim() || strings.map((m) => noteLabel(m).name).join(' ');
+    const tuning: Tuning = { id: existing?.id ?? `custom-${Date.now()}`, name: title, group: 'My tunings', strings, flats: false, custom: true };
     update({ custom: [...settings.custom.filter((t) => t.id !== tuning.id), tuning], tuningId: tuning.id });
     dialog.close();
   };
@@ -81,9 +70,9 @@ function editTuning(engine: AudioEngine, existing?: Tuning): void {
     dialog.close();
   } }, 'Delete tuning');
 
-  const dialog = sheet(existing ? 'Edit tuning' : 'New tuning',
-    h('label', { class: 'field' }, 'Name', name), error, shape,
-    h('p', { class: 'note' }, 'Lowest string first. Tap a note to hear it.'),
+  const dialog = sheet(existing ? 'Edit tuning' : 'Make your own tuning',
+    h('label', { class: 'field' }, 'Name', name),
+    h('p', { class: 'note' }, 'Set each string with − and +, thickest string first. Tap a note to hear it.'),
     list, add,
     h('button', { type: 'button', class: 'primary wide', onclick: save }, 'Save tuning'),
     !!existing && remove);
